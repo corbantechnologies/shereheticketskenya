@@ -12,6 +12,9 @@ import {
   unpublishEvent,
   getEventSettlement,
   requestEventPayout,
+  requestPayoutPhoneCode,
+  confirmPayoutPhoneCode,
+  rotateGatePasscode,
   EventSettlementData,
 } from "@/services/events";
 import { manualGateCheckIn, searchGateAttendees } from "@/services/gate";
@@ -111,6 +114,11 @@ export default function EventDetailPage() {
   const [payoutPhone, setPayoutPhone] = useState<string>("");
   const [payoutNotes, setPayoutNotes] = useState<string>("");
   const [isSubmittingPayout, setIsSubmittingPayout] = useState(false);
+  // Payout number verification (SMS code)
+  const [payoutCode, setPayoutCode] = useState<string>("");
+  const [isCodeSent, setIsCodeSent] = useState(false);
+  const [isVerifyingPhone, setIsVerifyingPhone] = useState(false);
+  const [isChangingPhone, setIsChangingPhone] = useState(false);
 
   // Attendee CRM state
   const [attendeeSearchQuery, setAttendeeSearchQuery] = useState("");
@@ -227,14 +235,51 @@ export default function EventDetailPage() {
     toast.success("Attendee list exported to CSV!");
   };
 
+  const handleSendPayoutCode = async () => {
+    if (!payoutPhone) {
+      toast.error("Enter your M-Pesa number first.");
+      return;
+    }
+    setIsVerifyingPhone(true);
+    try {
+      const res = await requestPayoutPhoneCode(payoutPhone, authHeaders);
+      setIsCodeSent(true);
+      toast.success(res.message || "Code sent by SMS.");
+    } catch (err: any) {
+      toast.error(err.response?.data?.error || "Could not send the code.");
+    } finally {
+      setIsVerifyingPhone(false);
+    }
+  };
+
+  const handleConfirmPayoutCode = async () => {
+    if (!payoutCode) {
+      toast.error("Enter the 6-digit code from the SMS.");
+      return;
+    }
+    setIsVerifyingPhone(true);
+    try {
+      await confirmPayoutPhoneCode(payoutCode, authHeaders);
+      toast.success("Payout number confirmed.");
+      setIsCodeSent(false);
+      setIsChangingPhone(false);
+      setPayoutCode("");
+      await loadSettlement();
+    } catch (err: any) {
+      toast.error(err.response?.data?.error || "Invalid or expired code.");
+    } finally {
+      setIsVerifyingPhone(false);
+    }
+  };
+
   const handleRequestPayout = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!payoutAmount || Number(payoutAmount) <= 0) {
       toast.error("Please enter a valid payout amount.");
       return;
     }
-    if (!payoutPhone) {
-      toast.error("Please enter a recipient M-Pesa phone number.");
+    if (!settlement?.payout_phone) {
+      toast.error("Confirm your M-Pesa payout number first.");
       return;
     }
 
@@ -244,7 +289,6 @@ export default function EventDetailPage() {
         event_code,
         {
           amount: Number(payoutAmount),
-          phone_number: payoutPhone,
           notes: payoutNotes,
         },
         authHeaders
@@ -280,8 +324,11 @@ export default function EventDetailPage() {
       await publishEvent(event_code, authHeaders);
       await refetch();
       toast.success("Event published successfully.");
-    } catch {
-      toast.error("Failed to publish event.");
+    } catch (err: any) {
+      // e.g. organizer account not yet approved by Sherehe
+      const data = err?.response?.data;
+      const msg = data?.is_published?.[0] || data?.detail || data?.error;
+      toast.error(msg || "Failed to publish event.");
     } finally {
       setIsPublishing(false);
     }
@@ -305,6 +352,20 @@ export default function EventDetailPage() {
     if (pin) {
       navigator.clipboard.writeText(pin);
       toast.success(`Gate PIN (${pin}) copied!`);
+    }
+  };
+
+  const handleRotateGatePIN = async () => {
+    if (!window.confirm("Issue a new gate PIN? The current PIN stops working immediately.")) {
+      return;
+    }
+    try {
+      const res = await rotateGatePasscode(event_code, authHeaders);
+      await refetch();
+      await loadSettlement();
+      toast.success(`New gate PIN: ${res.gate_passcode}`);
+    } catch {
+      toast.error("Could not issue a new PIN.");
     }
   };
 
@@ -429,6 +490,13 @@ export default function EventDetailPage() {
                       className="p-1 hover:bg-slate-800 rounded text-slate-400 hover:text-white transition"
                     >
                       <Copy className="h-3 w-3" />
+                    </button>
+                    <button
+                      onClick={handleRotateGatePIN}
+                      title="Issue a new Gate PIN"
+                      className="px-1.5 py-0.5 hover:bg-slate-800 rounded text-[10px] text-slate-400 hover:text-white transition"
+                    >
+                      New
                     </button>
                   </div>
                 </div>
@@ -1098,18 +1166,74 @@ export default function EventDetailPage() {
             />
           </div>
 
+          {settlement && settlement.organizer_verified === false && (
+            <div className="p-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-xs">
+              Your organizer account is awaiting approval by Sherehe. You can request payouts
+              once it is approved.
+            </div>
+          )}
+
           <div>
             <label className="block text-xs font-semibold text-slate-700 mb-1">
-              M-Pesa Safaricom Line <span className="text-rose-500">*</span>
+              M-Pesa Payout Number <span className="text-rose-500">*</span>
             </label>
-            <input
-              type="text"
-              value={payoutPhone}
-              onChange={(e) => setPayoutPhone(e.target.value)}
-              placeholder="2547XXXXXXXX"
-              required
-              className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 font-mono"
-            />
+            {settlement?.payout_phone && !isChangingPhone ? (
+              <div className="flex items-center justify-between px-3.5 py-2.5 text-sm border border-slate-200 rounded-lg bg-slate-50">
+                <span className="font-mono">{settlement.payout_phone}</span>
+                <button
+                  type="button"
+                  onClick={() => setIsChangingPhone(true)}
+                  className="text-xs text-emerald-700 font-semibold"
+                >
+                  Change
+                </button>
+              </div>
+            ) : (
+              <div className="space-y-2">
+                <div className="flex gap-2">
+                  <input
+                    type="tel"
+                    value={payoutPhone}
+                    onChange={(e) => setPayoutPhone(e.target.value)}
+                    placeholder="0712345678"
+                    className="flex-1 px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 font-mono"
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={handleSendPayoutCode}
+                    disabled={isVerifyingPhone}
+                    className="text-xs"
+                  >
+                    {isCodeSent ? "Resend code" : "Send code"}
+                  </Button>
+                </div>
+                {isCodeSent && (
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      inputMode="numeric"
+                      maxLength={6}
+                      value={payoutCode}
+                      onChange={(e) => setPayoutCode(e.target.value)}
+                      placeholder="6-digit code"
+                      className="flex-1 px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 font-mono"
+                    />
+                    <Button
+                      type="button"
+                      onClick={handleConfirmPayoutCode}
+                      disabled={isVerifyingPhone}
+                      className="text-xs bg-emerald-600 hover:bg-emerald-500 text-white"
+                    >
+                      Confirm
+                    </Button>
+                  </div>
+                )}
+                <p className="text-[11px] text-slate-500">
+                  We send a code by SMS to confirm the number. Payouts only go to this number.
+                </p>
+              </div>
+            )}
           </div>
 
           <div>
@@ -1136,7 +1260,11 @@ export default function EventDetailPage() {
             </Button>
             <Button
               type="submit"
-              disabled={isSubmittingPayout}
+              disabled={
+                isSubmittingPayout ||
+                !settlement?.payout_phone ||
+                settlement?.organizer_verified === false
+              }
               className="text-xs bg-emerald-600 hover:bg-emerald-500 text-white font-semibold gap-1.5"
             >
               {isSubmittingPayout ? (

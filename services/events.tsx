@@ -179,6 +179,8 @@ export interface EventSettlementData {
   pending_amount: number;
   withdrawable_balance: number;
   sales_velocity: { date: string; revenue: number; tickets: number }[];
+  payout_phone?: string | null;
+  organizer_verified?: boolean;
   recent_payouts: {
     reference: string;
     amount_requested: number;
@@ -204,9 +206,46 @@ export const getEventSettlement = async (
   return response.data;
 };
 
+export const rotateGatePasscode = async (
+  event_code: string,
+  headers: { headers: { Authorization: string } }
+) => {
+  const response = await apiActions.post(
+    `/api/v1/events/${event_code}/gate-passcode/rotate/`,
+    {},
+    headers
+  );
+  return response.data as { gate_passcode: string };
+};
+
+export const requestPayoutPhoneCode = async (
+  phone_number: string,
+  headers: { headers: { Authorization: string } }
+) => {
+  const response = await apiActions.post(
+    `/api/v1/auth/payout-phone/request/`,
+    { phone_number },
+    headers
+  );
+  return response.data as { message: string };
+};
+
+export const confirmPayoutPhoneCode = async (
+  code: string,
+  headers: { headers: { Authorization: string } }
+) => {
+  const response = await apiActions.post(
+    `/api/v1/auth/payout-phone/confirm/`,
+    { code },
+    headers
+  );
+  return response.data as { payout_phone: string };
+};
+
+// Payouts always go to the organizer's confirmed payout number (see requestPayoutPhoneCode).
 export const requestEventPayout = async (
   event_code: string,
-  data: { amount: number; phone_number: string; notes?: string },
+  data: { amount: number; notes?: string },
   headers: { headers: { Authorization: string } }
 ) => {
   const response = await apiActions.post(
