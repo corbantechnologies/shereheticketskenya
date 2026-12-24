@@ -158,7 +158,7 @@ export default function CompanyTicketsHubPage() {
   if (!company) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
-        <p className="text-sm text-slate-500">Organization not found.</p>
+        <p className="text-sm text-stone-500">Organization not found.</p>
       </div>
     );
   }
@@ -166,17 +166,17 @@ export default function CompanyTicketsHubPage() {
   return (
     <div className="space-y-6 max-w-7xl mx-auto font-sans">
       {/* Top Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-stone-200">
         <div>
           <div className="flex items-center gap-2.5">
-            <span className="p-2 rounded-xl bg-blue-50 text-blue-600 border border-blue-100">
+            <span className="p-2 rounded-lg bg-brand-50 text-brand-700 border border-brand-100">
               <Ticket className="w-5 h-5" />
             </span>
             <div>
-              <h1 className="text-xl sm:text-2xl font-bold text-slate-900">
+              <h1 className="text-xl font-semibold text-stone-900">
                 Tickets &amp; Attendees Hub
               </h1>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-stone-500 mt-0.5">
                 Centralized registry of all ticket passes, attendee bookings, and QR barcodes for {company.name}.
               </p>
             </div>
@@ -188,7 +188,7 @@ export default function CompanyTicketsHubPage() {
             size="sm"
             variant="outline"
             onClick={handleExportCSV}
-            className="h-9 text-xs gap-1.5 border-slate-200 text-slate-700 bg-white hover:bg-slate-50"
+            className="h-9 text-xs gap-1.5 border-stone-200 text-stone-700 bg-white hover:bg-stone-50"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Export CSV</span>
@@ -197,7 +197,7 @@ export default function CompanyTicketsHubPage() {
           <Button
             size="sm"
             onClick={() => router.push(`/company/${reference}/scan`)}
-            className="h-9 text-xs bg-emerald-600 hover:bg-emerald-500 text-white font-bold gap-1.5 rounded-xl shadow-xs"
+            className="h-9 text-xs bg-emerald-600 hover:bg-emerald-500 text-white font-bold gap-1.5 rounded-lg shadow-sm"
           >
             <QrCode className="w-3.5 h-3.5" />
             <span>Gate Scanner</span>
@@ -207,38 +207,38 @@ export default function CompanyTicketsHubPage() {
 
       {/* KPI Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <Card className="bg-white border border-slate-200 shadow-sm rounded-xl">
+        <Card className="bg-white border border-stone-200 shadow-sm rounded-lg">
           <CardContent className="p-4 sm:p-5">
-            <div className="flex items-center justify-between text-xs text-slate-500">
+            <div className="flex items-center justify-between text-xs text-stone-500">
               <span>Total Tickets Sold</span>
-              <Ticket className="w-4 h-4 text-blue-600" />
+              <Ticket className="w-4 h-4 text-brand-700" />
             </div>
-            <p className="text-2xl font-extrabold text-slate-900 mt-2">{totalTicketsSold}</p>
-            <p className="text-[11px] text-slate-400 mt-0.5">Across {events.length} events</p>
+            <p className="text-2xl font-semibold text-stone-900 mt-2">{totalTicketsSold}</p>
+            <p className="text-[11px] text-stone-400 mt-0.5">Across {events.length} events</p>
           </CardContent>
         </Card>
 
-        <Card className="bg-white border border-slate-200 shadow-sm rounded-xl">
+        <Card className="bg-white border border-stone-200 shadow-sm rounded-lg">
           <CardContent className="p-4 sm:p-5">
-            <div className="flex items-center justify-between text-xs text-slate-500">
+            <div className="flex items-center justify-between text-xs text-stone-500">
               <span>Gross Ticket Sales</span>
               <DollarSign className="w-4 h-4 text-emerald-600" />
             </div>
-            <p className="text-2xl font-extrabold text-emerald-600 mt-2">
+            <p className="text-2xl font-semibold text-emerald-600 mt-2">
               KES {totalRevenue.toLocaleString()}
             </p>
-            <p className="text-[11px] text-slate-400 mt-0.5">{allTickets.length} confirmed orders</p>
+            <p className="text-[11px] text-stone-400 mt-0.5">{allTickets.length} confirmed orders</p>
           </CardContent>
         </Card>
 
-        <Card className="bg-white border border-slate-200 shadow-sm rounded-xl">
+        <Card className="bg-white border border-stone-200 shadow-sm rounded-lg">
           <CardContent className="p-4 sm:p-5">
-            <div className="flex items-center justify-between text-xs text-slate-500">
+            <div className="flex items-center justify-between text-xs text-stone-500">
               <span>Checked In at Gate</span>
-              <CheckCircle2 className="w-4 h-4 text-cyan-600" />
+              <CheckCircle2 className="w-4 h-4 text-brand-700" />
             </div>
-            <p className="text-2xl font-extrabold text-slate-900 mt-2">{checkedInCount}</p>
-            <p className="text-[11px] text-slate-400 mt-0.5">
+            <p className="text-2xl font-semibold text-stone-900 mt-2">{checkedInCount}</p>
+            <p className="text-[11px] text-stone-400 mt-0.5">
               {allTickets.length > 0
                 ? `${Math.round((checkedInCount / allTickets.length) * 100)}% check-in rate`
                 : "No attendees yet"}
@@ -246,33 +246,33 @@ export default function CompanyTicketsHubPage() {
           </CardContent>
         </Card>
 
-        <Card className="bg-white border border-slate-200 shadow-sm rounded-xl">
+        <Card className="bg-white border border-stone-200 shadow-sm rounded-lg">
           <CardContent className="p-4 sm:p-5">
-            <div className="flex items-center justify-between text-xs text-slate-500">
+            <div className="flex items-center justify-between text-xs text-stone-500">
               <span>Active Events</span>
-              <Calendar className="w-4 h-4 text-purple-600" />
+              <Calendar className="w-4 h-4 text-brand-700" />
             </div>
-            <p className="text-2xl font-extrabold text-slate-900 mt-2">
+            <p className="text-2xl font-semibold text-stone-900 mt-2">
               {events.filter((e: any) => !e.is_closed && e.is_published).length}
             </p>
-            <p className="text-[11px] text-slate-400 mt-0.5">of {events.length} total events</p>
+            <p className="text-[11px] text-stone-400 mt-0.5">of {events.length} total events</p>
           </CardContent>
         </Card>
       </div>
 
       {/* Filter and Search Bar */}
-      <Card className="bg-white border border-slate-200 shadow-sm rounded-2xl overflow-hidden">
+      <Card className="bg-white border border-stone-200 shadow-sm rounded-lg overflow-hidden">
         <CardContent className="p-4 sm:p-5 space-y-4">
           <div className="flex flex-col md:flex-row items-center justify-between gap-3">
             {/* Search */}
             <div className="relative flex-1 w-full">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search by attendee name, phone, ticket code, booking ref, or event..."
-                className="w-full pl-10 pr-4 py-2 text-xs border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+                className="w-full pl-10 pr-4 py-2 text-xs border border-stone-200 rounded-lg bg-stone-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-700 transition"
               />
             </div>
 
@@ -281,7 +281,7 @@ export default function CompanyTicketsHubPage() {
               <select
                 value={selectedEventCode}
                 onChange={(e) => setSelectedEventCode(e.target.value)}
-                className="h-9 px-3 text-xs border border-slate-200 rounded-xl bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="h-9 px-3 text-xs border border-stone-200 rounded-lg bg-white text-stone-700 focus:outline-none focus:ring-2 focus:ring-brand-700"
               >
                 <option value="ALL">All Events ({events.length})</option>
                 {events.map((evt: any) => (
@@ -291,11 +291,11 @@ export default function CompanyTicketsHubPage() {
                 ))}
               </select>
 
-              <div className="flex items-center bg-slate-100 p-1 rounded-xl text-xs">
+              <div className="flex items-center bg-stone-100 p-1 rounded-lg text-xs">
                 <button
                   onClick={() => setCheckInFilter("ALL")}
                   className={`px-3 py-1 rounded-lg font-medium transition ${
-                    checkInFilter === "ALL" ? "bg-white text-slate-900 shadow-xs" : "text-slate-500"
+                    checkInFilter === "ALL" ? "bg-white text-stone-900 shadow-sm" : "text-stone-500"
                   }`}
                 >
                   All ({allTickets.length})
@@ -303,7 +303,7 @@ export default function CompanyTicketsHubPage() {
                 <button
                   onClick={() => setCheckInFilter("CHECKED_IN")}
                   className={`px-3 py-1 rounded-lg font-medium transition ${
-                    checkInFilter === "CHECKED_IN" ? "bg-white text-slate-900 shadow-xs" : "text-slate-500"
+                    checkInFilter === "CHECKED_IN" ? "bg-white text-stone-900 shadow-sm" : "text-stone-500"
                   }`}
                 >
                   Checked In
@@ -311,7 +311,7 @@ export default function CompanyTicketsHubPage() {
                 <button
                   onClick={() => setCheckInFilter("NOT_CHECKED_IN")}
                   className={`px-3 py-1 rounded-lg font-medium transition ${
-                    checkInFilter === "NOT_CHECKED_IN" ? "bg-white text-slate-900 shadow-xs" : "text-slate-500"
+                    checkInFilter === "NOT_CHECKED_IN" ? "bg-white text-stone-900 shadow-sm" : "text-stone-500"
                   }`}
                 >
                   Not Scanned
@@ -322,9 +322,9 @@ export default function CompanyTicketsHubPage() {
 
           {/* Tickets Table */}
           {filteredTickets.length > 0 ? (
-            <div className="rounded-xl border border-slate-200 overflow-x-auto">
+            <div className="rounded-lg border border-stone-200 overflow-x-auto">
               <table className="w-full text-xs">
-                <thead className="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
+                <thead className="bg-stone-50 text-stone-600 font-semibold border-b border-stone-200">
                   <tr>
                     <th className="text-left px-4 py-3">Attendee</th>
                     <th className="text-left px-4 py-3">Event</th>
@@ -335,40 +335,40 @@ export default function CompanyTicketsHubPage() {
                     <th className="text-right px-4 py-3">Pass Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-stone-100">
                   {filteredTickets.map((item: any) => {
                     const isCheckedIn = (item.tickets || []).some((t: any) => t.is_used);
                     const firstTicket = (item.tickets || [])[0];
 
                     return (
-                      <tr key={item.reference} className="hover:bg-slate-50/70 transition">
+                      <tr key={item.reference} className="hover:bg-stone-50/70 transition">
                         <td className="px-4 py-3">
-                          <p className="font-semibold text-slate-900 text-sm">{item.name}</p>
-                          <p className="text-slate-500 font-mono text-[11px]">{item.phone}</p>
-                          {item.email && <p className="text-slate-400 text-[10px]">{item.email}</p>}
+                          <p className="font-semibold text-stone-900 text-sm">{item.name}</p>
+                          <p className="text-stone-500 font-mono text-[11px]">{item.phone}</p>
+                          {item.email && <p className="text-stone-400 text-[10px]">{item.email}</p>}
                         </td>
 
                         <td className="px-4 py-3">
                           <Link
                             href={`/company/${reference}/events/${item.event_code}`}
-                            className="font-medium text-blue-600 hover:underline line-clamp-1"
+                            className="font-medium text-brand-700 hover:underline line-clamp-1"
                           >
                             {item.event_name}
                           </Link>
-                          <p className="text-slate-400 text-[10px] font-mono">{item.event_code}</p>
+                          <p className="text-stone-400 text-[10px] font-mono">{item.event_code}</p>
                         </td>
 
                         <td className="px-4 py-3">
-                          <span className="font-medium text-slate-800">{item.tier_name}</span>
+                          <span className="font-medium text-stone-800">{item.tier_name}</span>
                         </td>
 
                         <td className="px-4 py-3">
-                          <p className="font-bold text-slate-900">{item.quantity} tickets</p>
+                          <p className="font-bold text-stone-900">{item.quantity} tickets</p>
                           <p className="text-emerald-600 font-medium">KES {Number(item.amount).toLocaleString()}</p>
                         </td>
 
                         <td className="px-4 py-3">
-                          <span className="font-mono text-slate-700 bg-slate-100 px-2 py-0.5 rounded text-[11px]">
+                          <span className="font-mono text-stone-700 bg-stone-100 px-2 py-0.5 rounded text-[11px]">
                             {item.reference}
                           </span>
                         </td>
@@ -379,7 +379,7 @@ export default function CompanyTicketsHubPage() {
                               <CheckCircle2 className="w-3 h-3" /> Checked In
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">
+                            <span className="inline-flex items-center gap-1 text-[11px] font-medium text-stone-500 bg-stone-100 px-2 py-0.5 rounded-full">
                               Not Scanned
                             </span>
                           )}
@@ -391,7 +391,7 @@ export default function CompanyTicketsHubPage() {
                               asChild
                               size="sm"
                               variant="outline"
-                              className="h-7 text-[11px] border-slate-200 text-slate-700 hover:bg-slate-100 px-2.5 gap-1 rounded-lg"
+                              className="h-7 text-[11px] border-stone-200 text-stone-700 hover:bg-stone-100 px-2.5 gap-1 rounded-lg"
                             >
                               <Link href={`/tickets/${item.reference}`} target="_blank">
                                 <Eye className="w-3 h-3" />
@@ -403,7 +403,7 @@ export default function CompanyTicketsHubPage() {
                               asChild
                               size="sm"
                               variant="ghost"
-                              className="h-7 text-[11px] text-blue-600 hover:bg-blue-50 px-2 gap-1 rounded-lg"
+                              className="h-7 text-[11px] text-brand-700 hover:bg-brand-50 px-2 gap-1 rounded-lg"
                             >
                               <Link href={`/company/${reference}/events/${item.event_code}`}>
                                 <span>Event</span>
@@ -419,7 +419,7 @@ export default function CompanyTicketsHubPage() {
               </table>
             </div>
           ) : (
-            <div className="text-center py-12 text-slate-400 text-xs">
+            <div className="text-center py-12 text-stone-400 text-xs">
               No tickets found matching your search and filter criteria.
             </div>
           )}

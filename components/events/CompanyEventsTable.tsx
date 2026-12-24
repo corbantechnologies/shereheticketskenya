@@ -39,10 +39,10 @@ export default function CompanyEventsTable({
     router.push(`/company/${companyReference}/events/${code}`);
 
   return (
-    <div className="rounded-lg border border-gray-200 overflow-hidden">
+    <div className="rounded-lg border border-stone-200 overflow-hidden">
       <table className="w-full text-sm">
         <thead>
-          <tr className="bg-muted/40 border-b border-gray-200">
+          <tr className="bg-muted/40 border-b border-stone-200">
             <th className="text-left px-4 py-2.5 text-xs font-medium text-muted-foreground">Event</th>
             <th className="text-left px-4 py-2.5 text-xs font-medium text-muted-foreground hidden sm:table-cell">Date</th>
             <th className="text-left px-4 py-2.5 text-xs font-medium text-muted-foreground hidden md:table-cell">Venue</th>
@@ -51,7 +51,7 @@ export default function CompanyEventsTable({
             <th className="text-left px-4 py-2.5 text-xs font-medium text-muted-foreground">Actions</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-gray-200">
+        <tbody className="divide-y divide-stone-200">
           {events.map((event) => (
             <tr
               key={event.reference}
@@ -78,7 +78,7 @@ export default function CompanyEventsTable({
                   variant={event.is_closed ? "secondary" : "default"}
                   className={`text-xs px-2 py-0.5 ${
                     event.is_closed
-                      ? "bg-gray-100 text-gray-500"
+                      ? "bg-stone-100 text-stone-500"
                       : "bg-green-100 text-green-700 border-green-200"
                   }`}
                 >
@@ -87,7 +87,7 @@ export default function CompanyEventsTable({
               </td>
               <td className="px-4 py-3 text-left">
                 <button
-                  className="inline-flex items-center gap-1 text-xs text-[var(--mainBlue)] hover:underline"
+                  className="inline-flex items-center gap-1 text-xs text-brand-700 hover:underline"
                   onClick={(e) => { e.stopPropagation(); go(event.event_code); }}
                 >
                   Manage <ChevronRight className="h-3.5 w-3.5" />

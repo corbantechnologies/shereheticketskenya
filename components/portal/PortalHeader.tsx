@@ -1,161 +1,101 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname, useParams, useRouter } from "next/navigation";
+import { signOut } from "next-auth/react";
+import { ExternalLink, LogOut } from "lucide-react";
 import { useFetchAccount } from "@/hooks/accounts/actions";
-import {
-  Menu,
-  ChevronRight,
-  QrCode,
-  Copy,
-  ExternalLink,
-  Plus,
-  Compass,
-  Sparkles,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import toast from "react-hot-toast";
+import CompanySwitcher from "./CompanySwitcher";
 
-interface PortalHeaderProps {
-  onOpenMobile: () => void;
-  collapsed: boolean;
-}
-
-export default function PortalHeader({ onOpenMobile, collapsed }: PortalHeaderProps) {
-  const pathname = usePathname();
-  const params = useParams();
-  const router = useRouter();
-  const { data: account } = useFetchAccount();
-
-  const companies = account?.companies || [];
-  const currentCompanyRef = (params?.reference as string) || companies[0]?.reference;
-  const currentEventCode = params?.event_code as string | undefined;
-
-  const currentCompany = companies.find((c: any) => c.reference === currentCompanyRef);
-
-  // Parse path breadcrumbs
-  const getBreadcrumbs = () => {
-    const crumbs = [{ label: "Portal", href: "/organizer/dashboard" }];
-
-    if (currentCompany) {
-      crumbs.push({
-        label: currentCompany.name,
-        href: `/company/${currentCompany.reference}/events`,
-      });
-    }
-
-    if (currentEventCode) {
-      crumbs.push({
-        label: currentEventCode,
-        href: `/company/${currentCompanyRef}/events/${currentEventCode}`,
-      });
-    }
-
-    if (pathname.includes("/scan")) {
-      crumbs.push({ label: "Gate Scanner", href: pathname });
-    } else if (pathname.includes("/create")) {
-      crumbs.push({ label: "Create Event", href: pathname });
-    } else if (pathname.includes("/admin/dashboard")) {
-      return [
-        { label: "Portal", href: "/organizer/dashboard" },
-        { label: "Admin Console", href: "/admin/dashboard" },
-      ];
-    } else if (pathname.includes("/admin/events")) {
-      return [
-        { label: "Portal", href: "/organizer/dashboard" },
-        { label: "Admin Events Index", href: "/admin/events" },
-      ];
-    }
-
-    return crumbs;
-  };
-
-  const breadcrumbs = getBreadcrumbs();
-
+/** The portal's top bar: logo, menu buttons and organization switcher on the left; public page link and account on the right. */
+export default function PortalHeader({ children }: { children?: React.ReactNode }) {
   return (
-    <header className="h-16 bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-40 flex items-center justify-between px-4 sm:px-6 shadow-xs">
-      {/* Left: Mobile Toggle & Breadcrumbs */}
-      <div className="flex items-center gap-3 min-w-0">
-        <button
-          type="button"
-          onClick={onOpenMobile}
-          className="md:hidden p-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 hover:bg-slate-200"
-        >
-          <Menu className="w-5 h-5" />
-        </button>
-
-        <nav aria-label="Breadcrumb" className="hidden sm:flex items-center gap-1.5 text-xs">
-          {breadcrumbs.map((crumb, idx) => {
-            const isLast = idx === breadcrumbs.length - 1;
-            return (
-              <React.Fragment key={crumb.href + idx}>
-                {idx > 0 && <ChevronRight className="w-3.5 h-3.5 text-slate-300 shrink-0" />}
-                {isLast ? (
-                  <span className="font-bold text-slate-900 truncate max-w-[200px]">
-                    {crumb.label}
-                  </span>
-                ) : (
-                  <Link
-                    href={crumb.href}
-                    className="text-slate-500 hover:text-slate-900 transition truncate max-w-[150px]"
-                  >
-                    {crumb.label}
-                  </Link>
-                )}
-              </React.Fragment>
-            );
-          })}
-        </nav>
+    <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-2 border-b border-stone-200 bg-white px-3 sm:px-4 print:hidden">
+      <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+        <Link href="/organizer/dashboard" aria-label="Sherehe portal home" className="flex shrink-0 items-center gap-2">
+          <span className="flex h-7 w-7 items-center justify-center rounded-md bg-brand-700 text-sm font-bold text-white">S</span>
+          <span className="text-base font-semibold tracking-tight text-stone-900 max-sm:hidden">Sherehe</span>
+        </Link>
+        {children}
+        <div className="hidden sm:block">
+          <CompanySwitcher variant="pill" />
+        </div>
       </div>
-
-      {/* Right: Quick Launchers & Navigation */}
-      <div className="flex items-center gap-2">
-        {/* Marketplace Explorer */}
-        <Button
-          asChild
-          variant="outline"
-          size="sm"
-          className="hidden lg:flex h-8 text-xs border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:text-slate-900 gap-1.5 rounded-xl shadow-xs"
+      <div className="flex shrink-0 items-center gap-1">
+        <Link
+          href="/events"
+          target="_blank"
+          className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm text-stone-600 hover:bg-stone-100 max-md:hidden"
         >
-          <Link href="/events" target="_blank">
-            <Compass className="w-3.5 h-3.5 text-blue-600" />
-            <span>Marketplace</span>
-            <ExternalLink className="w-3 h-3 text-slate-400 ml-0.5" />
-          </Link>
-        </Button>
-
-        {/* Quick Launch Gate Check-in for Company */}
-        {currentCompanyRef && (
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={() =>
-              currentEventCode
-                ? router.push(`/company/${currentCompanyRef}/events/${currentEventCode}/scan`)
-                : router.push(`/company/${currentCompanyRef}/scan`)
-            }
-            className="h-8 text-xs border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-semibold gap-1.5 rounded-xl"
-          >
-            <QrCode className="w-3.5 h-3.5 text-emerald-600" />
-            <span className="hidden sm:inline">Gate Check-in</span>
-          </Button>
-        )}
-
-        {/* Create Event Quick Button */}
-        {currentCompanyRef && (
-          <Button
-            size="sm"
-            onClick={() => router.push(`/company/${currentCompanyRef}/events/create`)}
-            className="h-8 text-xs bg-blue-600 hover:bg-blue-500 text-white font-bold gap-1.5 rounded-xl shadow-xs"
-          >
-            <Plus className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">New Event</span>
-          </Button>
-        )}
+          Public events <ExternalLink className="h-3.5 w-3.5 text-stone-400" />
+        </Link>
+        <UserMenu />
       </div>
     </header>
+  );
+}
+
+function UserMenu() {
+  const { data: account } = useFetchAccount();
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onClick = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("mousedown", onClick);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onClick);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const initials = `${account?.first_name?.[0] ?? ""}${account?.last_name?.[0] ?? ""}` || "?";
+
+  return (
+    <div ref={ref} className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen(!open)}
+        aria-label="Your account"
+        aria-expanded={open}
+        className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full bg-brand-50 text-xs font-semibold text-brand-700 ring-1 ring-stone-200 hover:ring-stone-300"
+      >
+        {account?.avatar ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={account.avatar} alt="" className="h-full w-full object-cover" />
+        ) : (
+          initials
+        )}
+      </button>
+      {open && (
+        <div className="absolute right-0 top-10 z-50 w-64 rounded-lg border border-stone-200 bg-white p-1 shadow-lg">
+          <div className="border-b border-stone-100 px-3 py-2.5">
+            <p className="truncate text-sm font-medium text-stone-900">
+              {account?.first_name} {account?.last_name}
+            </p>
+            <p className="truncate text-xs text-stone-500">{account?.email}</p>
+            <span
+              className={`mt-1.5 inline-block rounded-full px-2 py-0.5 text-[11px] font-medium ${
+                account?.is_premium ? "bg-amber-100 text-amber-800" : "bg-stone-100 text-stone-600"
+              }`}
+            >
+              {account?.is_premium ? "Pro plan" : "Free plan"}
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => signOut({ callbackUrl: "/login" })}
+            className="mt-1 flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm text-stone-700 hover:bg-stone-100"
+          >
+            <LogOut className="h-4 w-4 text-stone-500" /> Sign out
+          </button>
+        </div>
+      )}
+    </div>
   );
 }

@@ -141,23 +141,23 @@ export default function OrganizerGuides() {
   };
 
   return (
-    <Card className="py-0 border-none shadow-lg bg-white overflow-hidden">
+    <Card className="py-0 border-none shadow-sm bg-white overflow-hidden">
       <CardContent className="p-5 sm:p-6 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-stone-100">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-blue-50 text-[var(--mainBlue)]">
+            <div className="p-2 rounded-lg bg-brand-50 text-[var(--mainBlue)]">
               <BookOpen className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-slate-900">
+              <h2 className="text-base font-bold text-stone-900">
                 Organizer Field Guide & Knowledge Base
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-stone-500">
                 Essential workflows to master your events, gate scanning, promo codes, and payouts.
               </p>
             </div>
           </div>
-          <Badge variant="outline" className="text-xs text-blue-600 bg-blue-50 border-blue-200 self-start sm:self-auto">
+          <Badge variant="outline" className="text-xs text-brand-700 bg-brand-50 border-brand-100 self-start sm:self-auto">
             Interactive Handbook
           </Badge>
         </div>
@@ -171,51 +171,51 @@ export default function OrganizerGuides() {
             return (
               <div
                 key={guide.id}
-                className="border border-slate-200/80 rounded-xl overflow-hidden transition-all duration-200"
+                className="border border-stone-200/80 rounded-lg overflow-hidden transition-all duration-200"
               >
                 <button
                   type="button"
                   onClick={() => toggleSection(guide.id)}
-                  className="w-full p-4 text-left flex items-center justify-between gap-4 bg-slate-50/70 hover:bg-slate-100/70 transition"
+                  className="w-full p-4 text-left flex items-center justify-between gap-4 bg-stone-50/70 hover:bg-stone-100/70 transition"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="p-2 rounded-lg bg-white shadow-sm border border-slate-200 text-slate-800">
+                    <div className="p-2 rounded-lg bg-white shadow-sm border border-stone-200 text-stone-800">
                       <Icon className="h-4 w-4 text-[var(--mainBlue)]" />
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-bold text-slate-900">{guide.title}</span>
-                        <Badge className="text-[10px] px-2 py-0 bg-slate-200 text-slate-700 hover:bg-slate-200 font-semibold">
+                        <span className="text-sm font-bold text-stone-900">{guide.title}</span>
+                        <Badge className="text-[10px] px-2 py-0 bg-stone-200 text-stone-700 hover:bg-stone-200 font-semibold">
                           {guide.badge}
                         </Badge>
                       </div>
-                      <p className="text-xs text-slate-500 mt-0.5 hidden sm:block">
+                      <p className="text-xs text-stone-500 mt-0.5 hidden sm:block">
                         {guide.summary}
                       </p>
                     </div>
                   </div>
-                  <div className="text-slate-400">
+                  <div className="text-stone-400">
                     {isOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
                   </div>
                 </button>
 
                 {isOpen && (
-                  <div className="p-4 sm:p-5 bg-white border-t border-slate-100 space-y-4 animate-in fade-in duration-150">
-                    <p className="text-xs text-slate-600 sm:hidden">{guide.summary}</p>
+                  <div className="p-4 sm:p-5 bg-white border-t border-stone-100 space-y-4 animate-in fade-in duration-150">
+                    <p className="text-xs text-stone-600 sm:hidden">{guide.summary}</p>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {guide.steps.map((step, idx) => (
                         <div
                           key={idx}
-                          className="p-3 rounded-lg bg-slate-50/80 border border-slate-100 space-y-1"
+                          className="p-3 rounded-lg bg-stone-50/80 border border-stone-100 space-y-1"
                         >
-                          <div className="flex items-center gap-1.5 text-xs font-bold text-slate-900">
-                            <span className="flex items-center justify-center w-4 h-4 rounded-full bg-blue-100 text-[var(--mainBlue)] text-[10px]">
+                          <div className="flex items-center gap-1.5 text-xs font-bold text-stone-900">
+                            <span className="flex items-center justify-center w-4 h-4 rounded-full bg-brand-100 text-[var(--mainBlue)] text-[10px]">
                               {idx + 1}
                             </span>
                             <span>{step.title}</span>
                           </div>
-                          <p className="text-xs text-slate-500 leading-relaxed pl-5.5">
+                          <p className="text-xs text-stone-500 leading-relaxed pl-5.5">
                             {step.desc}
                           </p>
                         </div>
