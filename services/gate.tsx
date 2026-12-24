@@ -61,15 +61,32 @@ export interface AttendeeSearchResult {
   mpesa_receipt: string | null;
 }
 
+// Gate staff authenticate with the event's gate PIN in the X-Gate-Passcode header.
+// The API no longer accepts the PIN in the URL (it would end up in logs and history).
+type HeaderInput = Record<string, unknown> | undefined;
+
+const withPasscode = (headers?: HeaderInput, gate_passcode?: string) => {
+  // Accept either plain headers or the { headers } object returned by useAxiosAuth.
+  const nested = headers?.headers as Record<string, string> | undefined;
+  const base = (nested ?? headers ?? {}) as Record<string, string>;
+  const merged: Record<string, string> = { ...base };
+  // JSON bodies here; drop the multipart content type useAxiosAuth sets.
+  delete merged["Content-Type"];
+  if (gate_passcode) merged["X-Gate-Passcode"] = gate_passcode;
+  return Object.keys(merged).length ? merged : undefined;
+};
+
 export const scanTicket = async (
   event_code: string,
   payload: { qr_data?: string; ticket_code?: string; gate_station?: string; gate_passcode?: string },
   headers?: any
 ): Promise<AxiosResponse<ScanResult>> => {
+  const { gate_passcode, ...body } = payload;
+  const merged = withPasscode(headers, gate_passcode);
   return await apiActions.post(
     `/api/v1/events/${event_code}/scan/`,
-    payload,
-    headers ? { headers } : undefined
+    body,
+    merged ? { headers: merged } : undefined
   );
 };
 
@@ -79,8 +96,7 @@ export const fetchGateStats = async (
   headers?: any
 ): Promise<AxiosResponse<GateStats>> => {
   return await apiActions.get(`/api/v1/events/${event_code}/gate-stats/`, {
-    headers,
-    params: gate_passcode ? { gate_passcode } : undefined,
+    headers: withPasscode(headers, gate_passcode),
   });
 };
 
@@ -91,8 +107,8 @@ export const searchGateAttendees = async (
   headers?: any
 ): Promise<AxiosResponse<{ results: AttendeeSearchResult[]; count: number }>> => {
   return await apiActions.get(`/api/v1/events/${event_code}/attendees/`, {
-    headers,
-    params: { q: query, gate_passcode },
+    headers: withPasscode(headers, gate_passcode),
+    params: { q: query },
   });
 };
 
@@ -103,9 +119,10 @@ export const manualGateCheckIn = async (
   gate_passcode?: string,
   headers?: any
 ): Promise<AxiosResponse<ScanResult>> => {
+  const merged = withPasscode(headers, gate_passcode);
   return await apiActions.post(
     `/api/v1/events/${event_code}/manual-checkin/`,
-    { ticket_reference, gate_station, gate_passcode },
-    headers ? { headers } : undefined
+    { ticket_reference, gate_station },
+    merged ? { headers: merged } : undefined
   );
 };

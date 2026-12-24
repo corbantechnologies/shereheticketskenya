@@ -69,7 +69,7 @@ const guides: GuideSection[] = [
       },
       {
         title: "Share the Bouncer URL",
-        desc: "Copy and share the standalone gate link (e.g. 'sherehe.co.ke/gate/[event_code]?pin=SH-48210') directly to your ushers via WhatsApp.",
+        desc: "Share the standalone gate link (e.g. 'sherehe.co.ke/gate/[event_code]') with your ushers, and give them the gate PIN separately. Issue a new PIN after the event or if it leaks.",
       },
       {
         title: "Real-time Verification & Duplicate Detection",

@@ -78,7 +78,12 @@ const validationSchema = Yup.object({
     ),
   name: Yup.string().required("Full name is required"),
   email: Yup.string().email("Invalid email address"),
-  phone: Yup.string().required("Phone number is required"),
+  phone: Yup.string()
+    .required("Phone number is required")
+    .matches(
+      /^(\+?254|0)?[17]\d{8}$/,
+      "Enter a Kenyan mobile number, e.g. 0712345678",
+    ),
   coupon: Yup.string().optional(),
 });
 
@@ -138,6 +143,7 @@ export default function BookingForm({
         email: "",
         phone: "",
         coupon: "",
+        marketing_opt_in: false,
       }}
       validationSchema={validationSchema}
       context={{ ticket_types: event.ticket_types }}
@@ -150,6 +156,7 @@ export default function BookingForm({
           formData.append("name", values.name);
           formData.append("email", values.email);
           formData.append("phone", values.phone);
+          formData.append("marketing_opt_in", values.marketing_opt_in ? "true" : "false");
           if (values.coupon) {
             formData.append("coupon", values.coupon);
           }
@@ -492,7 +499,7 @@ export default function BookingForm({
                 <Field
                   name="phone"
                   className="w-full px-3.5 py-2.5 bg-slate-950/70 border border-slate-700 rounded-lg text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 font-mono"
-                  placeholder="254712345678"
+                  placeholder="0712345678"
                 />
                 <ErrorMessage
                   name="phone"
@@ -503,6 +510,18 @@ export default function BookingForm({
                   We will send the M-Pesa STK push and your digital pass link to this number.
                 </p>
               </div>
+
+              <label className="flex items-start gap-2 text-xs text-slate-400 cursor-pointer">
+                <Field
+                  type="checkbox"
+                  name="marketing_opt_in"
+                  className="mt-0.5 h-4 w-4 rounded border-slate-600 bg-slate-900 accent-emerald-500"
+                />
+                <span>
+                  Send me news about upcoming events from Sherehe and this organizer. Optional;
+                  you can unsubscribe any time.
+                </span>
+              </label>
             </div>
 
             {/* 6. Form Actions */}

@@ -1,8 +1,8 @@
 // app/gate/[event_code]/page.tsx
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { useParams, useSearchParams } from "next/navigation";
+import React, { useState } from "react";
+import { useParams } from "next/navigation";
 import GateScannerView from "@/components/gate/GateScannerView";
 import { fetchGateStats } from "@/services/gate";
 import { Shield, KeyRound, ArrowRight, Lock, Sparkles } from "lucide-react";
@@ -12,19 +12,11 @@ import toast from "react-hot-toast";
 
 function StandaloneGatePageContent() {
   const { event_code } = useParams<{ event_code: string }>();
-  const searchParams = useSearchParams();
-  const initialPin = searchParams.get("pin") || "";
-
-  const [enteredPasscode, setEnteredPasscode] = useState(initialPin);
+  // The PIN is typed in, never read from the URL (URLs end up in history and logs).
+  const [enteredPasscode, setEnteredPasscode] = useState("");
   const [isUnlocked, setIsUnlocked] = useState(false);
   const [isValidating, setIsValidating] = useState(false);
   const [eventName, setEventName] = useState<string>("");
-
-  useEffect(() => {
-    if (initialPin) {
-      handleValidate(initialPin);
-    }
-  }, [initialPin]);
 
   const handleValidate = async (pinToTest?: string) => {
     const pin = (pinToTest || enteredPasscode).trim();

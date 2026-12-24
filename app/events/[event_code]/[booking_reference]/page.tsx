@@ -113,8 +113,8 @@ export default function BookingDetailPage() {
     phone_number: Yup.string()
       .required("Phone number is required")
       .matches(
-        /^(2547|2541)\d{8}$/,
-        "Format must be 2547XXXXXXXX or 2541XXXXXXXX",
+        /^(\+?254|0)?[17]\d{8}$/,
+        "Enter a Safaricom number, e.g. 0712345678 or 254712345678",
       ),
   });
 
@@ -261,7 +261,13 @@ export default function BookingDetailPage() {
                       booking_code: booking.booking_code,
                     };
 
-                    await payBookingService(payload);
+                    const result = await payBookingService(payload);
+                    if (result?.free) {
+                      // Free tickets (free tier or 100% coupon) are confirmed without M-Pesa.
+                      toast.success("Your free tickets are confirmed!");
+                      router.push(`/events/${event_code}/${reference}/tickets`);
+                      return;
+                    }
                     setPaymentMessage(
                       `STK Push sent to ${values.phone_number}! Please check your handset and enter your M-Pesa PIN.`,
                     );
@@ -287,7 +293,7 @@ export default function BookingDetailPage() {
                       <Field
                         name="phone_number"
                         className="w-full px-4 py-3 bg-slate-950/80 border border-slate-700 rounded-xl text-white font-mono text-base placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                        placeholder="2547XXXXXXXX or 2541XXXXXXXX"
+                        placeholder="0712345678"
                       />
                       <ErrorMessage
                         name="phone_number"
