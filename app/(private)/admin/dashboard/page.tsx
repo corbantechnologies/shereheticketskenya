@@ -117,7 +117,7 @@ export default function AdminDashboardPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4">
+      <div className="min-h-screen bg-portal text-stone-900 flex items-center justify-center p-4">
         <LoadingSpinner />
       </div>
     );
@@ -126,16 +126,16 @@ export default function AdminDashboardPage() {
   return (
     <div className="space-y-6">
       {/* Top Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-200 pb-5">
         <div>
           <div className="flex items-center gap-2">
-            <span className="p-1.5 rounded-lg bg-rose-500/10 text-rose-400">
+            <span className="p-1.5 rounded-lg bg-rose-500/10 text-rose-700">
               <ShieldAlert className="w-5 h-5" />
             </span>
-            <h1 className="text-xl sm:text-2xl font-bold text-white">Platform Administration</h1>
+            <h1 className="text-xl font-semibold text-stone-900">Platform Administration</h1>
             <Badge className="bg-rose-500 text-white text-[10px] font-bold">SUPERUSER</Badge>
           </div>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-stone-400 mt-1">
             Global telemetry, revenue commissions, and organizer payout settlement approvals.
           </p>
         </div>
@@ -144,13 +144,13 @@ export default function AdminDashboardPage() {
           <Button
             asChild
             variant="outline"
-            className="text-xs h-9 border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800"
+            className="text-xs h-9 border-stone-300 bg-white text-stone-800 hover:bg-stone-50"
           >
             <Link href="/admin/events">All Platform Events</Link>
           </Button>
           <Button
             asChild
-            className="text-xs h-9 bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-semibold"
+            className="text-xs h-9 text-stone-900 font-semibold"
           >
             <a href="http://localhost:8000/admin/" target="_blank" rel="noopener noreferrer">
               Django Admin <ExternalLink className="w-3.5 h-3.5 ml-1.5" />
@@ -161,57 +161,57 @@ export default function AdminDashboardPage() {
 
       {/* KPI Cards Grid */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <Card className="bg-slate-900/90 border-slate-800 text-slate-100 shadow-xl">
+        <Card className="bg-white border-stone-200 text-stone-900 shadow-sm">
           <CardContent className="p-4 sm:p-5">
-            <div className="flex items-center justify-between text-xs text-slate-400">
+            <div className="flex items-center justify-between text-xs text-stone-400">
               <span>Gross Marketplace GMV</span>
-              <DollarSign className="w-4 h-4 text-emerald-400" />
+              <DollarSign className="w-4 h-4 text-emerald-700" />
             </div>
-            <p className="text-xl sm:text-2xl font-extrabold text-emerald-400 mt-2">
+            <p className="text-xl sm:text-2xl font-semibold text-emerald-700 mt-2">
               KES {stats?.total_gross_revenue.toLocaleString() ?? "0"}
             </p>
-            <p className="text-[11px] text-slate-500 mt-1">Total attendee payments processed</p>
+            <p className="text-[11px] text-stone-500 mt-1">Total attendee payments processed</p>
           </CardContent>
         </Card>
 
-        <Card className="bg-slate-900/90 border-slate-800 text-slate-100 shadow-xl">
+        <Card className="bg-white border-stone-200 text-stone-900 shadow-sm">
           <CardContent className="p-4 sm:p-5">
-            <div className="flex items-center justify-between text-xs text-slate-400">
+            <div className="flex items-center justify-between text-xs text-stone-400">
               <span>Platform 3.5% Fees</span>
-              <TrendingUp className="w-4 h-4 text-cyan-400" />
+              <TrendingUp className="w-4 h-4 text-brand-700" />
             </div>
-            <p className="text-xl sm:text-2xl font-extrabold text-cyan-400 mt-2">
+            <p className="text-xl sm:text-2xl font-semibold text-brand-700 mt-2">
               KES {stats?.platform_fee_earned.toLocaleString() ?? "0"}
             </p>
-            <p className="text-[11px] text-slate-500 mt-1">Net platform commissions</p>
+            <p className="text-[11px] text-stone-500 mt-1">Net platform commissions</p>
           </CardContent>
         </Card>
 
-        <Card className="bg-slate-900/90 border-slate-800 text-slate-100 shadow-xl">
+        <Card className="bg-white border-stone-200 text-stone-900 shadow-sm">
           <CardContent className="p-4 sm:p-5">
-            <div className="flex items-center justify-between text-xs text-slate-400">
+            <div className="flex items-center justify-between text-xs text-stone-400">
               <span>Pending Payouts</span>
-              <Clock className="w-4 h-4 text-amber-400" />
+              <Clock className="w-4 h-4 text-amber-700" />
             </div>
-            <p className="text-xl sm:text-2xl font-extrabold text-amber-400 mt-2">
+            <p className="text-xl sm:text-2xl font-semibold text-amber-700 mt-2">
               KES {stats?.pending_payouts.toLocaleString() ?? "0"}
             </p>
-            <p className="text-[11px] text-slate-500 mt-1">
+            <p className="text-[11px] text-stone-500 mt-1">
               {stats?.pending_payouts_count ?? 0} requests awaiting review
             </p>
           </CardContent>
         </Card>
 
-        <Card className="bg-slate-900/90 border-slate-800 text-slate-100 shadow-xl">
+        <Card className="bg-white border-stone-200 text-stone-900 shadow-sm">
           <CardContent className="p-4 sm:p-5">
-            <div className="flex items-center justify-between text-xs text-slate-400">
+            <div className="flex items-center justify-between text-xs text-stone-400">
               <span>Events & Tickets</span>
-              <Ticket className="w-4 h-4 text-purple-400" />
+              <Ticket className="w-4 h-4 text-brand-700" />
             </div>
-            <p className="text-xl sm:text-2xl font-extrabold text-white mt-2">
+            <p className="text-xl sm:text-2xl font-semibold text-stone-900 mt-2">
               {stats?.total_tickets_sold.toLocaleString() ?? 0}
             </p>
-            <p className="text-[11px] text-slate-500 mt-1">
+            <p className="text-[11px] text-stone-500 mt-1">
               Across {stats?.total_events ?? 0} events ({stats?.published_events ?? 0} live)
             </p>
           </CardContent>
@@ -219,25 +219,25 @@ export default function AdminDashboardPage() {
       </div>
 
       {/* Payout Management Section */}
-      <Card className="bg-slate-900/90 border-slate-800 text-slate-100 shadow-xl overflow-hidden">
-        <div className="p-5 border-b border-slate-800 flex items-center justify-between">
+      <Card className="bg-white border-stone-200 text-stone-900 shadow-sm overflow-hidden">
+        <div className="p-5 border-b border-stone-200 flex items-center justify-between">
           <div>
-            <h2 className="text-base font-bold text-white flex items-center gap-2">
-              <CreditCard className="w-4 h-4 text-emerald-400" />
+            <h2 className="text-base font-semibold text-stone-900 flex items-center gap-2">
+              <CreditCard className="w-4 h-4 text-emerald-700" />
               Organizer Payout Settlement Console
             </h2>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-stone-400 mt-0.5">
               Review and disburse withdrawable balances requested by event managers.
             </p>
           </div>
-          <Badge variant="outline" className="text-xs border-slate-700 text-slate-300">
+          <Badge variant="outline" className="text-xs border-stone-700 text-stone-600">
             {stats?.recent_payouts.length ?? 0} Recent Records
           </Badge>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-xs text-left">
-            <thead className="bg-slate-950/70 border-b border-slate-800 text-slate-400">
+            <thead className="bg-stone-50 border-b border-stone-200 text-stone-500">
               <tr>
                 <th className="px-4 py-3">Event & Organizer</th>
                 <th className="px-4 py-3">Requested Net</th>
@@ -247,7 +247,7 @@ export default function AdminDashboardPage() {
                 <th className="px-4 py-3 text-right">Disbursement Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60">
+            <tbody className="divide-y divide-stone-100/60">
               {stats?.recent_payouts && stats.recent_payouts.length > 0 ? (
                 stats.recent_payouts.map((payout) => {
                   const isPending = payout.status === "PENDING";
@@ -255,35 +255,35 @@ export default function AdminDashboardPage() {
                   const isDisbursed = payout.status === "DISBURSED";
 
                   return (
-                    <tr key={payout.reference} className="hover:bg-slate-800/30 transition">
+                    <tr key={payout.reference} className="hover:bg-stone-50/30 transition">
                       <td className="px-4 py-3.5">
-                        <p className="font-bold text-white text-xs">{payout.event_name}</p>
-                        <p className="text-[11px] text-slate-400">{payout.company_name} · {payout.requested_by}</p>
-                        <p className="text-[10px] text-slate-500 font-mono mt-0.5">
+                        <p className="font-bold text-stone-900 text-xs">{payout.event_name}</p>
+                        <p className="text-[11px] text-stone-400">{payout.company_name} · {payout.requested_by}</p>
+                        <p className="text-[10px] text-stone-500 font-mono mt-0.5">
                           {format(new Date(payout.created_at), "dd MMM yyyy, HH:mm")}
                         </p>
                       </td>
 
                       <td className="px-4 py-3.5">
-                        <span className="font-extrabold text-sm text-emerald-400">
+                        <span className="font-semibold text-sm text-emerald-700">
                           KES {payout.net_payout_amount.toLocaleString()}
                         </span>
                       </td>
 
                       <td className="px-4 py-3.5">
-                        <span className="font-mono text-cyan-400 font-semibold">{payout.payout_phone}</span>
+                        <span className="font-mono text-brand-700 font-semibold">{payout.payout_phone}</span>
                       </td>
 
                       <td className="px-4 py-3.5">
                         <Badge
                           className={`text-[10px] font-bold ${
                             isDisbursed
-                              ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
+                              ? "bg-emerald-500/10 text-emerald-700 border border-emerald-500/20"
                               : isPending
-                              ? "bg-amber-500/10 text-amber-400 border border-amber-500/20"
+                              ? "bg-amber-500/10 text-amber-700 border border-amber-500/20"
                               : isApproved
-                              ? "bg-blue-500/10 text-blue-400 border border-blue-500/20"
-                              : "bg-rose-500/10 text-rose-400 border border-rose-500/20"
+                              ? "bg-brand-700/10 text-brand-700 border border-brand-700/20"
+                              : "bg-rose-500/10 text-rose-700 border border-rose-500/20"
                           }`}
                         >
                           {payout.status}
@@ -292,7 +292,7 @@ export default function AdminDashboardPage() {
 
                       <td className="px-4 py-3.5">
                         {isDisbursed ? (
-                          <span className="font-mono text-slate-300 font-semibold">
+                          <span className="font-mono text-stone-600 font-semibold">
                             {payout.mpesa_transaction_id || "N/A"}
                           </span>
                         ) : (
@@ -305,14 +305,14 @@ export default function AdminDashboardPage() {
                                 [payout.reference]: e.target.value.toUpperCase(),
                               })
                             }
-                            className="h-8 text-xs bg-slate-950 border-slate-700 font-mono uppercase w-36"
+                            className="h-8 text-xs bg-white border-stone-300 font-mono uppercase w-36"
                           />
                         )}
                       </td>
 
                       <td className="px-4 py-3.5 text-right">
                         {isDisbursed ? (
-                          <span className="text-emerald-400 font-semibold text-xs inline-flex items-center gap-1">
+                          <span className="text-emerald-700 font-semibold text-xs inline-flex items-center gap-1">
                             <CheckCircle2 className="w-3.5 h-3.5" /> Disbursed
                           </span>
                         ) : (
@@ -323,7 +323,7 @@ export default function AdminDashboardPage() {
                                 variant="outline"
                                 onClick={() => handlePayoutAction(payout.reference, "APPROVE")}
                                 disabled={actionLoading === payout.reference}
-                                className="h-7 text-[11px] border-blue-500/40 text-blue-400 hover:bg-blue-500/10"
+                                className="h-7 text-[11px] border-brand-700/40 text-brand-700 hover:bg-brand-600/10"
                               >
                                 Approve
                               </Button>
@@ -347,7 +347,7 @@ export default function AdminDashboardPage() {
                               variant="ghost"
                               onClick={() => handlePayoutAction(payout.reference, "REJECT")}
                               disabled={actionLoading === payout.reference}
-                              className="h-7 text-[11px] text-rose-400 hover:bg-rose-500/10"
+                              className="h-7 text-[11px] text-rose-700 hover:bg-rose-500/10"
                             >
                               Reject
                             </Button>
@@ -359,7 +359,7 @@ export default function AdminDashboardPage() {
                 })
               ) : (
                 <tr>
-                  <td colSpan={6} className="px-4 py-8 text-center text-slate-500">
+                  <td colSpan={6} className="px-4 py-8 text-center text-stone-500">
                     No payout settlement requests on file.
                   </td>
                 </tr>

@@ -61,3 +61,11 @@
     font-family: system-ui, sans-serif;
   }
 }
+/* Portal look (organizer and admin pages), shared with MannaBooks: warm stone neutrals and one brand colour. */
+@theme inline {
+  --color-brand-50: #ecfdf5;
+  --color-brand-100: #d1fae5;
+  --color-brand-600: #047857;
+  --color-brand-700: #065f46;
+  --color-portal: #f7f7f5;
+}

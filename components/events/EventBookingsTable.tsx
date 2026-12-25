@@ -64,10 +64,10 @@ export default function EventBookingsTable({ bookings }: EventBookingsTableProps
 
       {/* Table */}
       {paginated.length > 0 ? (
-        <div className="rounded-lg border border-gray-200 overflow-hidden overflow-x-auto">
+        <div className="rounded-lg border border-stone-200 overflow-hidden overflow-x-auto">
           <table className="w-full text-sm min-w-[640px]">
             <thead>
-              <tr className="bg-muted/40 border-b border-gray-200">
+              <tr className="bg-muted/40 border-b border-stone-200">
                 <th className="text-left px-4 py-2.5 text-xs font-medium text-muted-foreground">Code</th>
                 <th className="text-left px-4 py-2.5 text-xs font-medium text-muted-foreground">Attendee</th>
                 <th className="text-left px-4 py-2.5 text-xs font-medium text-muted-foreground">Ticket type</th>
@@ -77,7 +77,7 @@ export default function EventBookingsTable({ bookings }: EventBookingsTableProps
                 <th className="text-left px-4 py-2.5 text-xs font-medium text-muted-foreground">Date</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-200">
+            <tbody className="divide-y divide-stone-200">
               {paginated.map((b) => (
                 <tr key={b.reference} className="hover:bg-muted/20 transition-colors">
                   <td className="px-4 py-3 font-mono text-xs text-muted-foreground whitespace-nowrap">
@@ -97,7 +97,7 @@ export default function EventBookingsTable({ bookings }: EventBookingsTableProps
                   </td>
                   <td className="px-4 py-3">
                     <Badge
-                      className={`text-xs px-2 py-0.5 border ${STATUS_STYLES[b.status] ?? "bg-gray-100 text-gray-500 border-gray-200"}`}
+                      className={`text-xs px-2 py-0.5 border ${STATUS_STYLES[b.status] ?? "bg-stone-100 text-stone-500 border-stone-200"}`}
                     >
                       {b.status}
                     </Badge>
@@ -128,7 +128,7 @@ export default function EventBookingsTable({ bookings }: EventBookingsTableProps
               size="sm"
               onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
               disabled={currentPage === 1}
-              className="h-7 w-7 p-0 border-gray-200"
+              className="h-7 w-7 p-0 border-stone-200"
             >
               <ChevronLeft className="h-3.5 w-3.5" />
             </Button>
@@ -141,7 +141,7 @@ export default function EventBookingsTable({ bookings }: EventBookingsTableProps
                 className={`h-7 w-7 p-0 text-xs ${
                   currentPage === page
                     ? "bg-[var(--mainBlue)] text-white border-[var(--mainBlue)]"
-                    : "border-gray-200"
+                    : "border-stone-200"
                 }`}
               >
                 {page}
@@ -152,7 +152,7 @@ export default function EventBookingsTable({ bookings }: EventBookingsTableProps
               size="sm"
               onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
               disabled={currentPage === totalPages}
-              className="h-7 w-7 p-0 border-gray-200"
+              className="h-7 w-7 p-0 border-stone-200"
             >
               <ChevronRight className="h-3.5 w-3.5" />
             </Button>
